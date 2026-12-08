@@ -25,7 +25,7 @@ function AdminResource() {
         {/*Tab Contents*/}
         {currentTab==1 && <div className='md:grid grid-cols-4 w-full my-10'>
           {/*duplicate according to book */}
-           <div className='shadow rounded p-3 m-4 md:my-0'>
+           <div className='shadow rounded p-3 m-6 md:my-0'>
             <img width={'100%'} height={'300px'} src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEjm1rbKCFpbtCwRDP5iiVRuEyKzcMdPNyjNLfQ77Pf_lzRcuLFsTjd-Tl&s=1"/>
             <div className='flex flex-col justify-center items-center mt-4'>
               <h2 className='text-blue-700 font-bold text-xl'>Author</h2>
@@ -37,7 +37,7 @@ function AdminResource() {
           </div>}
        {currentTab==2 && <div className='md:grid grid-cols-3 w-full my-5'>
         {/*duplicate according to users */}
-        <div className='rounded bg-gray-200 p-2 m-2'>
+        <div className='rounded bg-gray-200 p-2 m-6'>
           <p className='text-red-500 font-bold text-md'>ID:</p>
           <div className='flex items-center'>
               <img width={'80px'} height={'80px'} style={{borderRadius:'50%'}} src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt_FBH3iX7erzQlVykVzz5XQ531MRp_0Qbo01e0z5j-KjTMjV8tirUJY0&s=10" alt='no image'/>

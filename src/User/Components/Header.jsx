@@ -28,13 +28,13 @@ function Header() {
      </div>
       </div>  
       {/*Navigation part */}
-      <nav className='bg-black w-full text-white md:flex justify-center items-center p-3'>
+      <nav className='bg-black w-full text-white md:flex  justify-center items-center p-3'>
         {/*Menu & Login at small screen */}
         <div className='flex justify-between items-center text-2xl md:hidden'>
           <button onClick={()=>setToggle(!toggle)}><FaBars/></button> 
           <Link to={'/login'} className='flex justify-center items-center ms-5 border rounded px-3 py-2 hover:bg-black hover:text-white'><FaUser className='me-1'/>Login</Link>
         </div>
-        <ul className={toggle? 'flex flex-col':'md:flex hidden' }>
+        <ul className={toggle? 'flex flex-col ':'md:flex  hidden' }>
           <li><Link to={'/'} className='md:mx-4'>HOME</Link></li>
           <li><Link to={'/books'} className='md:mx-4'>BOOKS</Link></li>
           <li><Link to={'/contact'} className='md:mx-4'>CONTACT</Link></li>

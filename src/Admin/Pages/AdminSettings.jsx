@@ -30,7 +30,7 @@ function Adminsettings() {
                   <li>🧩 Customize dashboard visibility and layout</li>
                  </ul>
                  <p className='text-justify my-10'>Your profile settings help ensure your administrative tools work the way you need them to — securely, efficiently, and with complete control. Thank you for keeping the platform organized and running smoothly. Continue managing, updating, and improving the system — one step at a time. 🚀📚</p>
-              </div>
+              </div>  
                {/*2nd section */}
                
                    <div className='flex flex-col justify-center items-center my-5  bg-blue-100 p-3 mx-8'>

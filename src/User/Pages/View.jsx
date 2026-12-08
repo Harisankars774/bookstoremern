@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 function View() {
   const[modal,setModal]=useState(false)
   return (
-    <>
+    <> 
     <Header/>
     <div className='md:m-10 m-5'>
       <div className='border shadow border-gray-200 p-5'>
