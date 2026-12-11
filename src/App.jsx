@@ -13,6 +13,8 @@ import AdminResource from './Admin/Pages/AdminResource'
 import AdminSettings from './Admin/Pages/AdminSettings'
 import Preloader from './Components/Preloader'
 import PageNotFound from './Pages/PageNotFound'
+
+
 function App() {
   const[isLoading,setLoading]=useState(true)
 setTimeout(() => {
@@ -35,8 +37,9 @@ setTimeout(() => {
             <Route path='/admin/settings' element={<AdminSettings/>}/>
             <Route path='/*' element={<PageNotFound/>}/>
      </Routes>
-    </>
-  )
+      
+    </> 
+  )  
 }
 
 export default App

@@ -10,7 +10,7 @@ const apiService=async(httpMethod,url,reqBody,reqHeader)=>//reqHeader used only 
    try
    {
       const response=await axiosInstance(reqConfig)
-      return error
+      return response 
    }
    catch(error)
    {

@@ -1,36 +1,85 @@
-
 import { useFormik } from 'formik'
 import React, { useState } from 'react'
 import { FaEye, FaEyeSlash, FaUser } from 'react-icons/fa'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import * as Yup from 'yup'
-import { registerAPI } from '../services/allAPI'
+import { loginAPI, registerAPI } from '../services/allAPI'
+import { ToastContainer, toast } from 'react-toastify';
+import { GoogleLogin } from '@react-oauth/google';
 function Auth({insideRegister}) {
   const[togglePasswordType,setTogglePasswordType]=useState(false)
+  const navigate=useNavigate()
   const formik=useFormik({
     initialValues:{
-      username:"",
-      email:"",
+      username:"Demo",
+      email:"", 
       password:""
-    },
+    },  
     validationSchema:Yup.object({
        username:Yup.string().min(3,"Must be at least 3 characters").required("required"),
        email:Yup.string().email("Invalid email").required("required"),
        password:Yup.string().required("required")
       }),
-      onSubmit:(values)=>
+      onSubmit:(values,{resetForm})=>
       {
         console.log(values);
-        handleRegister(values)
-      }
+        if(insideRegister)
+        {
+          handleRegister(values)
+        }
+        else{
+             console.log("Login Api call");
+             handleLogin(values)
+        }
+        resetForm() 
+      } 
   })
+  const handleLogin=async(userData)=>
+  {
+    const result=await loginAPI(userData)
+    console.log(result);
+    if(result.status==200)
+    {
+      toast.success("Login successful")
+      sessionStorage.setItem("token",result.data.token)
+      sessionStorage.setItem("users",JSON.stringify(result.data.user))
+     setTimeout(()=>{
+        if(result.data.user.role=='admin')
+        {
+           navigate('/admin')
+        }
+        else
+        {
+          navigate('/')
+        }
+     },2500);   
+    }   
+    else
+    {
+      toast.error(result.response)
+    }
+
+
+  }
 
   const handleRegister=async(userData)=>
   {
     const result=await registerAPI(userData)
-    console.log(result)
+    console.log(result);
+    if(result.status==201)
+    {
+      toast.success("Register successfull..Please Login")
+    }
+    else
+    {
+      toast.error(result.response)
+    }
+    
+     navigate('/login') 
+   
+    
   }
- 
+   
  
  
   return (
@@ -80,7 +129,7 @@ function Auth({insideRegister}) {
                 insideRegister?
                 <button type='submit' className='bg-green-800 w-full p-2 rounded'>Register</button>
                 :
-                <button className='bg-green-800 w-full p-2 rounded'>Login</button>
+                <button type='submit' className='bg-green-800 w-full p-2 rounded'>Login</button>
               }
              </div>
              {/*Google Authentication */}
@@ -89,7 +138,14 @@ function Auth({insideRegister}) {
                 <div  className='text-center my-5' > 
                   <p>---------------------or----------------------</p>
                   <div className='flex justify-center items-center w-full mt-2'>
-                    Google Authentication
+                   <GoogleLogin
+         onSuccess={credentialResponse => {
+            console.log(credentialResponse);
+        }}
+       onError={() => {
+       console.log('Login Failed');
+     }}
+     />  
                   </div>
                 </div>
              }
@@ -104,9 +160,9 @@ function Auth({insideRegister}) {
              </div>
              </form>  
         </div>
-      </div>  
+      </div> 
+        <ToastContainer position="top-center" theme="colored" autoClose={3000}/>
        </div> 
   )
 }
-
 export default Auth

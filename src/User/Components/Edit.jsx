@@ -12,9 +12,9 @@ function Edit() {
         </button>
         {/*Offcanvas */}
         { offCanvas && 
-        <div>
+        <div>  
           <div className='bg-gray-500/75 inset-0 fixed w-full h-full'>    
-          </div>
+          </div> 
   
           <div className='bg-white h-full z-50 fixed w-90 top-0 left-0'>
             {/*Head */}

@@ -19,29 +19,26 @@ axiosInstance.interceptors.response.use(
             const status=error.response.status
             if(status==401)
             {
-                console.log("Unauthorized")
+                console.log("Unauthorized access")
             }
-            else if(status==404)
+           else  if(status == 404)
             {
-                console.log("API or resource not found");
+                console.log("API or resource not found") 
             }
             else if(status==500)
             {
-                console.log("Server error")
+                console.log("Server error");
             }
-            else
+            else if(error.request)
             {
-                console.log("HTTP Error",status);
+                return error.request
             }
+          else
+          {
+             console.log("Error",error.message)
+          }
         }
-        else if(error.request)
-        {
-            console.log("No response from server")
-        }
-        else
-        {
-            console.log("Error",error.message)
-        }
+        
         return Promise.reject(error)  //to indicate rejection
     }
 )
